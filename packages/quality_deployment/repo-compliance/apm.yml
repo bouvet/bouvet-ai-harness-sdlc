@@ -1,0 +1,14 @@
+name: repo-compliance
+version: 0.2.1
+description: >-
+  GitHub repository compliance audits against security and governance baselines,
+  with prioritized remediation.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

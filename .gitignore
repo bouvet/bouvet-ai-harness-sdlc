@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+apm_modules/
+__pycache__/
+.githooks/current-commit-ai-assist-metadata.ini
+.zed
+
+# BYOR Docker image creates sample files in the mounted volume — keep only tech-radar.json
+docs/delivery-tech-radar/radar.csv
+docs/delivery-tech-radar/radar.json
+
+# Cisco AI Skill Scanner local run scratch dir (see .github/workflows/skill-scanner/README.md)
+scan-staging/

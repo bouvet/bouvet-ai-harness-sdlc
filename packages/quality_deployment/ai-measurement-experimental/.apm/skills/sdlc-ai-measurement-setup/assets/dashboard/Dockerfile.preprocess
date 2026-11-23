@@ -1,0 +1,24 @@
+FROM python:3.12-slim
+
+# Create non-root user
+RUN groupadd -g 1000 appgroup && \
+    useradd -u 1000 -g appgroup -m appuser
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY --chown=appuser:appgroup src/ ./src/
+
+# Ensure /data directory exists and is writable
+RUN mkdir -p /data && chown appuser:appgroup /data
+
+USER appuser
+
+# Allow git to operate on bind-mounted repos owned by a different uid (Windows host)
+RUN git config --global --add safe.directory '*'
+
+CMD ["python", "-m", "src.preprocess"]

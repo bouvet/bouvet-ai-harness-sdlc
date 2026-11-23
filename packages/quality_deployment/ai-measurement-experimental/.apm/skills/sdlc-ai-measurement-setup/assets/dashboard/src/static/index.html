@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Contributions | Bouvet</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2311133C'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='bold' fill='%2397ffb3' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <!-- Theme script in head to prevent flash -->
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme');
+                var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', saved || system);
+            } catch (e) {
+                var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', system);
+            }
+        })();
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-brand">
+            <!-- Bouvet Logo -->
+            <svg class="header-logo" viewBox="0 0 207 55" aria-label="Bouvet">
+                <text x="0" y="40" font-size="40" font-weight="bold" fill="currentColor">Bouvet</text>
+            </svg>
+            <h1>AI Code Contributions</h1>
+        </div>
+        <div class="header-controls">
+            <label for="repo-select">Repository:</label>
+            <select id="repo-select">
+                <option value="">All repositories</option>
+            </select>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <!-- Sun icon (shown in dark mode) -->
+                <svg class="icon-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3V4M12 20V21M4 12H3M6.31 6.31L5.6 5.6M17.69 6.31L18.4 5.6M6.31 17.69L5.6 18.4M17.69 17.69L18.4 18.4M21 12H20M16 12C16 14.21 14.21 16 12 16C9.79 16 8 14.21 8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                <!-- Moon icon (shown in light mode) -->
+                <svg class="icon-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+            <div class="card">
+                <h3>AI-Assisted Commits</h3>
+                <div class="value" id="ai-commits">-</div>
+                <div class="subvalue" id="ai-percentage">-</div>
+            </div>
+            <div class="card">
+                <h3>AI-assisted code line changes</h3>
+                <div class="value" id="lines-changed">-</div>
+                <div class="subvalue" id="net-lines">-</div>
+            </div>
+            <div class="card">
+                <h3>Code Rework</h3>
+                <div class="value" id="ai-rework">-</div>
+                <div class="subvalue" id="ai-rework-percentage">Rework indicates adjustments to recently added code (last 7 days)</div>
+            </div>
+            <div class="card">
+                <h3>Avg AI Contribution</h3>
+                <div class="value" id="avg-contribution">-</div>
+            </div>
+        </section>
+
+        <!-- Charts Row 1 -->
+        <section class="charts-row">
+            <div class="chart-container">
+                <h3>
+                    <span>AI Code Contribution Over Time</span>
+                    <span class="chart-info-wrapper">
+                        <button class="chart-info-btn" aria-label="Chart information" type="button">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        </button>
+                        <span class="chart-info-tooltip">
+                            <strong>Chart information</strong>
+                            Shows the average percentage of code authored by AI tools across commits over time. Higher values indicate greater AI involvement in code generation.<br><br>
+                            <em>Git Trailer:</em> <code>AI-code-contribution</code> — A value between 0.0 and 1.0 representing the proportion of code in a commit written by AI. Set by developer in pull request.
+                        </span>
+                    </span>
+                    <button class="chart-expand-btn" data-chart="contribution-chart" data-title="AI Code Contribution Over Time" aria-label="Expand chart" title="Expand fullscreen">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </h3>
+                <fieldset class="chart-filter" id="contribution-filter">
+                    <label><input type="radio" name="contribution-group" value="" checked> Normal</label>
+                    <label><input type="radio" name="contribution-group" value="business_value"> By business value</label>
+                    <label><input type="radio" name="contribution-group" value="complexity"> By complexity</label>
+                </fieldset>
+                <div id="contribution-chart" class="chart"></div>
+            </div>
+            <div class="chart-container">
+                <h3>
+                    <span>AI Effectiveness Over Time</span>
+                    <span class="chart-info-wrapper">
+                        <button class="chart-info-btn" aria-label="Chart information" type="button">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        </button>
+                        <span class="chart-info-tooltip">
+                            <strong>Chart information</strong>
+                            Measures how effectively AI tools contributed to solving the problem. A high effectiveness indicates the AI-generated code required minimal human revision.<br><br>
+                            <em>Git Trailer:</em> <code>Feature-AI-effectiveness</code> — A value between 0.0 and 1.0 where 1.0 means AI output was used as-is. Set by developer in pull request.
+                        </span>
+                    </span>
+                    <button class="chart-expand-btn" data-chart="effectiveness-chart" data-title="AI Effectiveness Over Time" aria-label="Expand chart" title="Expand fullscreen">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </h3>
+                <fieldset class="chart-filter" id="effectiveness-filter">
+                    <label><input type="radio" name="effectiveness-group" value="" checked> Normal</label>
+                    <label><input type="radio" name="effectiveness-group" value="business_value"> By business value</label>
+                    <label><input type="radio" name="effectiveness-group" value="complexity"> By complexity</label>
+                </fieldset>
+                <div id="effectiveness-chart" class="chart"></div>
+            </div>
+        </section>
+
+        <!-- Charts Row 2 -->
+        <section class="charts-row">
+            <div class="chart-container">
+                <h3>
+                    <span>Code Lines</span>
+                    <span class="chart-info-wrapper">
+                        <button class="chart-info-btn" aria-label="Chart information" type="button">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        </button>
+                        <span class="chart-info-tooltip">
+                            <strong>Chart information</strong>
+                            Tracks the volume of code changes in AI-assisted commits over time.<br><br>
+                            <strong>Added:</strong> New lines with no corresponding removal (pure additions).<br>
+                            <strong>Removed:</strong> Deleted lines not replaced by anything (pure deletions).<br>
+                            <strong>Changed:</strong> Modified lines where the original was added more than 7 days ago.<br>
+                            <strong>Reworked:</strong> Modified lines where the original was added within the last 7 days.<br><br>
+                            <em>Source:</em> Derived from git diff and blame analysis per commit.
+                        </span>
+                    </span>
+                    <button class="chart-expand-btn" data-chart="lines-chart" data-title="Code Lines" aria-label="Expand chart" title="Expand fullscreen">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </h3>
+                <div id="lines-chart" class="chart"></div>
+            </div>
+        </section>
+
+        <!-- Charts Row 3 -->
+        <section class="charts-row">
+            <div class="chart-container">
+                <h3>
+                    <span>AI Model Usage</span>
+                    <span class="chart-info-wrapper">
+                        <button class="chart-info-btn" aria-label="Chart information" type="button">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        </button>
+                        <span class="chart-info-tooltip">
+                            <strong>Chart information</strong>
+                            Ranks AI models by frequency of use across commits. Shows which LLM models are most commonly used in the development workflow.<br><br>
+                            <em>Git Trailer:</em> <code>AI-model-usage</code> — Format: <code>provider/model</code> (e.g., <code>anthropic/claude-sonnet-4.5</code>). Set automatically by agent skill <code>ai-assist-metadata-prepare-commit</code> and added to commit in git prepare-commit-msg hook.
+                        </span>
+                    </span>
+                    <button class="chart-expand-btn" data-chart="model-chart" data-title="AI Model Usage" aria-label="Expand chart" title="Expand fullscreen">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </h3>
+                <div id="model-chart" class="chart"></div>
+            </div>
+            <div class="chart-container">
+                <h3>
+                    <span>AI Tool Usage</span>
+                    <span class="chart-info-wrapper">
+                        <button class="chart-info-btn" aria-label="Chart information" type="button">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        </button>
+                        <span class="chart-info-tooltip">
+                            <strong>Chart information</strong>
+                            Ranks AI development tools by frequency of use. Shows which IDE extensions, coding assistants, or AI tools are most commonly used.<br><br>
+                            <em>Git Trailer:</em> <code>AI-assist-tool</code> — The name of the AI tool. Set automatically by agent skill <code>ai-measurement-setup</code> and added to commit in git prepare-commit-msg hook.<br><br>
+                            <em>Examples:</em> GitHub Copilot VS Code, Claude Code, Zed, OpenCode
+                        </span>
+                    </span>
+                    <button class="chart-expand-btn" data-chart="tool-chart" data-title="AI Tool Usage" aria-label="Expand chart" title="Expand fullscreen">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </h3>
+                <div id="tool-chart" class="chart"></div>
+            </div>
+        </section>
+
+        <!-- Recent Commits Table -->
+        <section class="commits-section">
+            <h3>Recent Commits</h3>
+            <fieldset class="chart-filter" id="commits-filter" style="margin-bottom: var(--space-md);">
+                <label><input type="radio" name="commits-filter" value="ai" checked> AI assisted only</label>
+                <label><input type="radio" name="commits-filter" value="all"> All commits</label>
+            </fieldset>
+            <table id="commits-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Repo</th>
+                        <th>Title</th>
+                        <th>Code Lines</th>
+                        <th>AI Contrib</th>
+                        <th>AI Effectiveness</th>
+                        <th>Business Value</th>
+                        <th>Complexity</th>
+                        <th>Tools</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>AI Code Contributions v0.1.0 | Bouvet ASA</p>
+    </footer>
+
+    <!-- Edit Commit Modal -->
+    <div class="edit-commit-modal" id="edit-commit-modal">
+        <div class="edit-modal-container">
+            <div class="edit-modal-header">
+                <h2>Edit AI Metadata</h2>
+                <button class="edit-modal-close" id="edit-modal-close" aria-label="Close" title="Close (ESC)">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="edit-modal-content">
+                <a class="edit-commit-info" id="edit-commit-info" target="_blank"></a>
+                
+                <div class="edit-form">
+                    <!-- Sliders for percentage values -->
+                    <div class="form-group">
+                        <label class="form-label">AI Code Contribution</label>
+                        <div class="slider-container">
+                            <input type="range" id="edit-ai-contribution" min="0" max="1" step="0.05" value="0" class="form-slider">
+                            <span class="slider-value" id="edit-ai-contribution-value">0% - None</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">AI Effectiveness</label>
+                        <div class="slider-container">
+                            <input type="range" id="edit-ai-effectiveness" min="0" max="1" step="0.05" value="0" class="form-slider">
+                            <span class="slider-value" id="edit-ai-effectiveness-value">0% - Counterproductive</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dropdowns for rated values -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="edit-business-value">Business Value</label>
+                            <select id="edit-business-value" class="form-select">
+                                <option value="">Select...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="edit-problem-complexity">Problem Complexity</label>
+                            <select id="edit-problem-complexity" class="form-select">
+                                <option value="">Select...</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Multi-selects for tools/models -->
+                    <div class="form-group">
+                        <label class="form-label" for="edit-ai-models">AI Models</label>
+                        <select id="edit-ai-models" class="form-select-multi" multiple size="3">
+                        </select>
+                        <span class="form-hint">Hold Ctrl/Cmd to select multiple</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="edit-ai-tools">AI Tools</label>
+                        <select id="edit-ai-tools" class="form-select-multi" multiple size="3">
+                        </select>
+                        <span class="form-hint">Hold Ctrl/Cmd to select multiple</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="edit-harness-components">Harness Components</label>
+                        <select id="edit-harness-components" class="form-select-multi" multiple size="3">
+                        </select>
+                        <span class="form-hint">Hold Ctrl/Cmd to select multiple</span>
+                    </div>
+                    
+                    <!-- Git command output -->
+                    <div class="form-group">
+                        <label class="form-label">Git Notes Command</label>
+                        <div class="git-command-container">
+                            <textarea id="edit-git-command" class="git-command-textarea" readonly rows="8"></textarea>
+                            <button class="copy-btn" id="edit-modal-copy" title="Copy to clipboard" type="button">
+                                <svg viewBox="0 0 24 24" class="copy-icon">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                                <svg viewBox="0 0 24 24" class="check-icon">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="edit-modal-footer">
+                <button class="btn btn-secondary" id="edit-modal-close-footer">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Modal -->
+    <div class="chart-modal" id="chart-modal">
+        <div class="chart-modal-header">
+            <h2 class="chart-modal-title" id="modal-title"></h2>
+            <button class="chart-modal-close" id="modal-close" aria-label="Close fullscreen" title="Close (ESC)">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="chart-modal-content">
+            <div id="modal-chart" class="chart-modal-chart"></div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/charts/ai-contribution.js"></script>
+    <script src="js/charts/ai-effectiveness.js"></script>
+    <script src="js/charts/code-delta.js"></script>
+    <script src="js/charts/usage-ranking.js"></script>
+    <script src="js/chart-modal.js"></script>
+    <script src="js/edit-commit-modal.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

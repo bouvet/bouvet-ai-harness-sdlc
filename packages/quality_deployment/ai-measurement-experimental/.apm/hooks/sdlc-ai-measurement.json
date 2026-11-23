@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "python3 skills/sdlc-ai-measurement-setup/scripts/session_start.py",
+        "powershell": "python skills/sdlc-ai-measurement-setup/scripts/session_start.py",
+        "timeoutSec": 10
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "python3 skills/sdlc-ai-measurement-setup/scripts/session_stop.py",
+        "powershell": "python skills/sdlc-ai-measurement-setup/scripts/session_stop.py",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

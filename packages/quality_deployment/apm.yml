@@ -1,0 +1,20 @@
+name: quality_deployment
+version: 0.2.1
+description: >-
+  Quality and deployment phase of the SDLC: end-to-end testing, threat
+  modelling, repository compliance, and PR feedback triage.
+author: Bouvet
+license: MIT
+dependencies:
+  apm:
+    - >-
+      bouvet/bouvet-ai-harness-sdlc/packages/quality_deployment/playwright-testing
+    - bouvet/bouvet-ai-harness-sdlc/packages/quality_deployment/threat-modelling
+    - bouvet/bouvet-ai-harness-sdlc/packages/quality_deployment/repo-compliance
+    - >-
+      bouvet/bouvet-ai-harness-sdlc/packages/quality_deployment/pr-feedback-triage
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

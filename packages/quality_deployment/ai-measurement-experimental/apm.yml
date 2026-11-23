@@ -1,0 +1,15 @@
+name: ai-measurement-experimental
+version: 0.2.1
+description: >-
+  [Experimental / Community Preview] AI-assisted development measurement
+  workflows, hooks, dashboards, and git trailer tooling. Not part of the stable
+  production umbrella install; excluded from stable production validation.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

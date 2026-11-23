@@ -1,0 +1,16 @@
+name: operations_monitor
+version: 0.2.1
+description: >-
+  Operations and monitoring phase of the SDLC: bug triage and blameless incident
+  post-mortems.
+author: Bouvet
+license: MIT
+dependencies:
+  apm:
+    - bouvet/bouvet-ai-harness-sdlc/packages/operations_monitor/bug-triage
+    - bouvet/bouvet-ai-harness-sdlc/packages/operations_monitor/post-mortem
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

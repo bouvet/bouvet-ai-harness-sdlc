@@ -1,0 +1,14 @@
+name: integration-register
+version: 0.2.1
+description: >-
+  Solution integration register documenting system-to-system integrations, APIs,
+  event flows, and external dependencies.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

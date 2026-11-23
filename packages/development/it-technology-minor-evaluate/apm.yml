@@ -1,0 +1,14 @@
+name: it-technology-minor-evaluate
+version: 0.2.1
+description: >-
+  Structured evaluation of minor technology choices (libraries, tools,
+  frameworks, services) with a scored criteria matrix.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

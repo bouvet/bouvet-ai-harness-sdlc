@@ -1,0 +1,82 @@
+#!/bin/bash
+#
+# prepare-commit-msg hook
+# Adds AI assist metadata as git trailers to commit messages.
+#
+# This hook reads key-value pairs from .githooks/current-commit-ai-assist-metadata.ini
+# and appends them as git trailers to the commit message.
+#
+
+COMMIT_MSG_FILE="$1"
+COMMIT_SOURCE="$2"
+
+# Get the repository root (where .git is located)
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -z "$REPO_ROOT" ]; then
+    # Fallback if not in a git repo (shouldn't happen in a hook)
+    exit 0
+fi
+
+INI_FILE="$REPO_ROOT/.githooks/current-commit-ai-assist-metadata.ini"
+
+# Exit gracefully if the INI file doesn't exist
+if [ ! -f "$INI_FILE" ]; then
+    exit 0
+fi
+
+# Skip for merge commits and squash commits
+# (only add trailers for regular commits and amends)
+case "$COMMIT_SOURCE" in
+    merge|squash)
+        exit 0
+        ;;
+esac
+
+# Collect trailers, filtering out Last-updated
+TRAILER_ARGS=()
+TRAILER_COUNT=0
+
+while IFS= read -r line || [ -n "$line" ]; do
+    # Skip empty lines and comments
+    [ -z "$line" ] && continue
+    [[ "$line" =~ ^[[:space:]]*# ]] && continue
+    
+    # Parse key: value format
+    if [[ "$line" =~ ^([^:]+):(.+)$ ]]; then
+        key="${BASH_REMATCH[1]}"
+        value="${BASH_REMATCH[2]}"
+        
+        # Trim whitespace
+        key="$(echo -n "$key" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+        value="$(echo -n "$value" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+        
+        # Skip Last-updated
+        [ "$key" = "Last-updated" ] && continue
+        
+        # Skip Last-commit
+        [ "$key" = "Last-commit" ] && continue
+        
+        # Skip if key or value is empty
+        if [ -z "$key" ] || [ -z "$value" ]; then
+            continue
+        fi
+        
+        # Add to trailer args array
+        TRAILER_ARGS+=(--trailer "$key: $value")
+        TRAILER_COUNT=$((TRAILER_COUNT + 1))
+    fi
+done < "$INI_FILE"
+
+# Exit gracefully if no valid trailers were found
+if [ $TRAILER_COUNT -eq 0 ]; then
+    exit 0
+fi
+
+# Apply trailers using git interpret-trailers (no eval needed with array)
+git interpret-trailers --in-place "${TRAILER_ARGS[@]}" "$COMMIT_MSG_FILE"
+
+# Clear the INI file and add Last-commit with current datetime
+> "$INI_FILE"
+echo "Last-commit: $(date +'%Y-%m-%dT%H:%M:%S')" >> "$INI_FILE"
+
+exit 0

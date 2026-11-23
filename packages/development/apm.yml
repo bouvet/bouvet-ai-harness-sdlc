@@ -1,0 +1,18 @@
+name: development
+version: 0.2.1
+description: >-
+  Development phase of the SDLC: minor technology evaluation and continuous
+  harness improvement.
+author: Bouvet
+license: MIT
+dependencies:
+  apm:
+    - >-
+      bouvet/bouvet-ai-harness-sdlc/packages/development/it-technology-minor-evaluate
+    - >-
+      bouvet/bouvet-ai-harness-sdlc/packages/development/harness-improvement-from-context
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

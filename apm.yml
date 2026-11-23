@@ -1,0 +1,23 @@
+name: bouvet-ai-harness
+version: 0.2.1
+description: >-
+  Bouvet AI Harness — reusable AI-assistant configuration and workflows for the
+  software delivery lifecycle. Covers all four phases of the SDLC: Discovery &
+  planning, Development, Quality & deployment and Operations & monitoring.
+  Consumers can add a subset of the apm packages via their apm.yml
+author: Bouvet
+license: MIT
+keywords:
+  - agentic-sdlc
+  - bouvet
+  - harness
+dependencies:
+  apm:
+    - bouvet/bouvet-ai-harness-sdlc/packages/discover_planning
+    - bouvet/bouvet-ai-harness-sdlc/packages/development
+    - bouvet/bouvet-ai-harness-sdlc/packages/quality_deployment
+    - bouvet/bouvet-ai-harness-sdlc/packages/operations_monitor
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true

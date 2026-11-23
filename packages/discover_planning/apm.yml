@@ -1,0 +1,24 @@
+name: discover_planning
+version: 0.2.1
+description: >-
+  Discovery and planning phase of the SDLC: backlog management, architecture
+  decisions, technology radar, integration register, and production release
+  history.
+author: Bouvet
+license: MIT
+dependencies:
+  apm:
+    - >-
+      bouvet/bouvet-ai-harness-sdlc/packages/discover_planning/backlog-azure-devops
+    - >-
+      bouvet/bouvet-ai-harness-sdlc/packages/discover_planning/architecture-decision-records
+    - bouvet/bouvet-ai-harness-sdlc/packages/discover_planning/tech-radar
+    - >-
+      bouvet/bouvet-ai-harness-sdlc/packages/discover_planning/integration-register
+    - >-
+      bouvet/bouvet-ai-harness-sdlc/packages/discover_planning/release-to-production-log
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

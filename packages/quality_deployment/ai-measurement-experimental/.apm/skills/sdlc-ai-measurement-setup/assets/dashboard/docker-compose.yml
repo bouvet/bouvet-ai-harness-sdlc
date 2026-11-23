@@ -1,0 +1,48 @@
+# AI Measurement Dashboard — Docker Compose
+#
+# Usage:
+#   1. Edit the volume mounts below to point to your git repositories
+#   2. Update REPO_PATHS to match the container-side mount paths
+#   3. Run: docker compose up
+#
+# The preprocess service scans your repos and generates parquet files.
+# The dashboard service serves the web UI on http://localhost:8000.
+
+services:
+  preprocess:
+    build:
+      context: .
+      dockerfile: Dockerfile.preprocess
+    user: "1000:1000"
+    volumes:
+      # Mount your git repositories here (read-only)
+      # Example:
+      #   - /path/to/my-repo:/repos/my-repo:ro
+      #   - /path/to/another-repo:/repos/another-repo:ro
+      - {{REPO_1_PATH}}:/repos/{{REPO_1_NAME}}:ro
+      # Add more repositories as needed:
+      # - {{REPO_N_PATH}}:/repos/{{REPO_N_NAME}}:ro
+      - dashboard-data:/data
+    environment:
+      # Comma-separated list of container-side repo paths
+      - REPO_PATHS=/repos/{{REPO_1_NAME}}
+      - OUTPUT_DIR=/data
+      - SINCE_DATE=2024-01-01
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    user: "1000:1000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - dashboard-data:/data:ro
+    environment:
+      - DATA_DIR=/data
+    depends_on:
+      preprocess:
+        condition: service_completed_successfully
+
+volumes:
+  dashboard-data:

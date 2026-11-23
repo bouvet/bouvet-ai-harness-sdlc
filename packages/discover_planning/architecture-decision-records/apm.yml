@@ -1,0 +1,14 @@
+name: architecture-decision-records
+version: 0.2.1
+description: >-
+  Architecture Decision Record (ADR) drafting, review, and conformance checking
+  against accepted decisions.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

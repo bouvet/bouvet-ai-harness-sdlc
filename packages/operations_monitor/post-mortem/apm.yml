@@ -1,0 +1,14 @@
+name: post-mortem
+version: 0.2.1
+description: >-
+  Blameless post-mortem incident reports published as Docusaurus-compatible
+  markdown, with tracked follow-up actions.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

@@ -1,0 +1,14 @@
+name: threat-modelling
+version: 0.2.1
+description: >-
+  Threat modelling workflows using STRIDE and OWASP Threat Dragon for security
+  design reviews and living, machine-readable threat models.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

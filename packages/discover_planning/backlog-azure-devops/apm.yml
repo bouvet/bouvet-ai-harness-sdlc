@@ -1,0 +1,21 @@
+name: backlog-azure-devops
+version: 0.2.1
+description: >-
+  Azure DevOps backlog management for creating epics, features, and user stories
+  and publishing them through the Azure DevOps MCP server.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp:
+    - name: devops
+      registry: false
+      transport: http
+      url: https://mcp.dev.azure.com/${input:azure-devops-org}
+      headers:
+        X-MCP-Toolsets: wit,work
+        X-MCP-Readonly: 'false'
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

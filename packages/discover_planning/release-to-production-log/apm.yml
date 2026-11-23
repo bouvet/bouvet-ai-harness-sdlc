@@ -1,0 +1,14 @@
+name: release-to-production-log
+version: 0.2.1
+description: >-
+  Production release log and DORA deployment metrics compiled from GitHub
+  Actions runs, releases, and deployments.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

@@ -1,0 +1,9 @@
+name: tech-radar
+version: 0.2.1
+description: Delivery specific technology radar lifecycle management
+author: Bouvet
+license: MIT
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}

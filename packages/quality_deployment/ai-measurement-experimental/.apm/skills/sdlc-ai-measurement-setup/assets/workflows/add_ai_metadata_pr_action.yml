@@ -1,0 +1,43 @@
+name: Add AI metadata for pull request
+on:
+  pull_request:
+    types: [opened,synchronize]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull Request number to add trailers to'
+        required: true
+        type: number
+
+permissions:
+  pull-requests: write
+  contents: read
+  issues: read
+  repository-projects: read
+  # For organization-level Projects V2, we may also need org read access
+  # Note: GITHUB_TOKEN cannot access org projects - may need a PAT with project:read scope
+
+jobs:
+  add-metadata:
+    name: Add AI metadata to PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+        working-directory: .github/workflows
+
+      - name: Add AI metadata trailers to PR body
+        run: node --experimental-strip-types .github/workflows/add_ai_metadata_pr_action.ts
+        env:
+          # Use PROJECT_ACCESS_TOKEN (PAT with project:read scope) for org-level projects
+          # Falls back to GITHUB_TOKEN if not configured (won't be able to read org projects)
+          GITHUB_TOKEN: ${{ secrets.PROJECT_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.inputs.pr_number || github.event.pull_request.number }}

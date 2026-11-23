@@ -1,0 +1,14 @@
+name: harness-improvement-from-context
+version: 0.2.1
+description: >-
+  Post-task analysis that turns AI session friction into concrete improvements
+  to skills, instructions, and agents.
+author: Bouvet
+license: MIT
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+compilation:
+  source_attribution: true
+scripts: {}
